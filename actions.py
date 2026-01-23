@@ -99,21 +99,14 @@ def get_statistics():
             print("The latest 5 searches:\n")
 
             pipeline = [
-                # 1. Сначала сортируем ВСЕ документы по дате (новые сверху)
                 {"$sort": {"query_date": -1}},
-
-                # 2. Группируем по parameters и берём САМЫЙ СВЕЖИЙ документ в каждой группе
                 {
                     "$group": {
                         "_id": "$parameters",
                         "doc": {"$first": "$$ROOT"}
                     }
                 },
-
-                # 3. Снова сортируем — уже уникальные документы
                 {"$sort": {"doc.query_date": -1}},
-
-                # 4. Берём только 5
                 {"$limit": 5}
             ]
 
