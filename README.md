@@ -11,21 +11,21 @@ final_project_010825ptm_Vladimir156 MongoDB database.
 
 # THE PROGRAM ITSELF
 
-# Main menu
+# MAIN MENU
 
 Here you will see the following:
 
-Please input 1, 2, 3, 4 or 0:
+    Please input 1, 2, 3, 4 or 0:
 
-1: Search for films by a keyword
+    1: Search for films by a keyword
     
-2: Search for films by a genre and/or a year range
+    2: Search for films by a genre and/or a year range
     
-3: Show statistics 
+    3: Show statistics 
     
-4: About 
+    4: About 
     
-0: Exit
+    0: Exit
 
 # Search by keyword
 
@@ -41,4 +41,58 @@ the user's input will be shown.
 
 # Show statistics
 
-The user 
+The user will see the following menu:
+
+    Please input 1, 2 or 0:
+
+    1: See the most popular searches
+
+    2: See the latest 5 searches
+
+    0: Return to the main menu
+
+* Most popular searches:
+
+The user will see 5 the most popular searches in the descending order.
+
+* Latest searches:
+
+The user will see 5 the latest searches also in the descending order.
+
+* Return: 
+
+The user will be returned to the main menu.
+
+# About
+
+The user will see a small message
+
+# Exit
+
+EXIT
+
+# ========================================
+
+# HOW THE PAGINATION WORKS
+
+When the user chose the first or second option from the main menu, entered what
+he/she wanted, 10 movies and 3 options will shown. The options are:
+
+    1: See more films
+
+    2: See all remaining films
+
+    0: Return to the main menu
+
+* See more films:
+
+The user will see the next 10 movies.
+
+* See all remaining films:
+
+The user will see all remaining films.
+
+* Return:
+
+Return to the main menu.
+
