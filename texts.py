@@ -26,14 +26,12 @@ big_text_pagination = """
   ╚═══╝  ╚═╝╚══════╝ ╚══╝╚══╝     ╚═╝     ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝
 """
 
-text_pagination = """                 
-Please input 1, 2 or 0:
+text_pagination = """\nPlease input 1, 2 or 0:
     1: See more films
     2: See all remaining films
     0: Return to the main menu\n"""
 
-text_statistics = """
-Please input 1, 2 or 0:
+text_statistics = """Please input 1, 2 or 0:
     1: See the most popular searches
     2: See the latest searches
     0: Return to the main menu\n

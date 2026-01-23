@@ -38,6 +38,7 @@ def send_to_mongodb(data):
 
 #Get the most popular or the latest searches from MongoDB
 def get_statistics():
+    print("\nExiting the main menu...")
     with MongoClient(MONGODB_URL_WRITE) as client:
         db = client.get_database('ich_edit')
         collection = db.get_collection('final_project_010825ptm_Vladimir156')
@@ -73,7 +74,7 @@ def get_statistics():
 
             if not records:
                 print(big_nothing)
-                print("Returning to the main menu...")
+                print("\nReturning to the main menu...")
                 return
 
             counter = Counter(record["parameters"] for record in records)
@@ -92,7 +93,7 @@ def get_statistics():
                 print(f"Found films: {sample['results_count']}")
 
 
-            print("Returning to the main menu...")
+            print("\nReturning to the main menu...")
 
 
         elif input_statistic == "2":
@@ -122,15 +123,18 @@ def get_statistics():
                 print(f"Parameters: {doc["parameters"]}")
                 print(f"Found films: {doc["results_count"]}")
 
-            print("Returning to the main menu...")
+            print("\nReturning to the main menu...")
 
 
         elif input_statistic == "0":
-                print("Returning to the main menu...")
+                print("\nReturning to the main menu...")
+
+
 
 
 #Tell something about the program
 def about():
+    print("\nExiting the main menu...")
     pagination_sound.play()
     print(text_about)
 
@@ -187,7 +191,7 @@ def print_results(found_films):
 
 #Tell a user to type something and search for films by a keyword
 def search_by_title():
-    print("Exiting the main menu...")
+    print("\nExiting the main menu...")
 
     with mysql.connector.connect(**dbconfig) as connection:
         cursor = connection.cursor(dictionary=True)
@@ -220,7 +224,7 @@ def search_by_title():
 
 #Tell a user to type a genre number, years range and search by them
 def search_by_genre_year():
-    print("Exiting the main menu...")
+    print("\nExiting the main menu...")
     with mysql.connector.connect(**dbconfig) as connection:
         cursor = connection.cursor(dictionary=True)
         cursor.execute("USE sakila")
