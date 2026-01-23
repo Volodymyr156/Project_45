@@ -8,7 +8,7 @@ from collections import Counter
 import mysql.connector
 import json
 
-#Initialize the pygame mixer and add 8 sounds to the project^_^
+#Initialize the pygame mixer and add 8 sounds to the project
 mixer.init()
 
 error_sound = mixer.Sound("local_audio/Windows Error.wav")
@@ -36,6 +36,7 @@ def send_to_mongodb(data):
         print("Successfully sent data to MongoDB")
 
 
+#Get the most popular or the latest searches from MongoDB
 def get_statistics():
     with MongoClient(MONGODB_URL_WRITE) as client:
         db = client.get_database('ich_edit')
@@ -128,11 +129,13 @@ def get_statistics():
                 print("Returning to the main menu...")
 
 
+#Tell something about the program
 def about():
     pagination_sound.play()
     print(text_about)
 
 
+#Paginate results
 def print_results(found_films):
     print(big_text_pagination)
     print(f"Found {len(found_films)} films: ")
@@ -182,6 +185,7 @@ def print_results(found_films):
     print("Returning to the main menu...")
 
 
+#Tell a user to type something and search for films by a keyword
 def search_by_title():
     print("Exiting the main menu...")
 
@@ -214,7 +218,7 @@ def search_by_title():
         print(big_nothing)
 
 
-
+#Tell a user to type a genre number, years range and search by them
 def search_by_genre_year():
     print("Exiting the main menu...")
     with mysql.connector.connect(**dbconfig) as connection:

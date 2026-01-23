@@ -23,7 +23,7 @@ while True:
     inv_input = 0
 
 
-    #Обрабатываем пользовательский запрос
+    #Process a user request
     try:
         exit_from_menu_sound.play()
 
