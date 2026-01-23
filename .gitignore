@@ -8,3 +8,6 @@ audio/
 *.env
 *.csv
 *.txt
+
+#.gitignore
+.gitignore
