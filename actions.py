@@ -8,7 +8,7 @@ from collections import Counter
 import mysql.connector
 import json
 
-#Initialize the pygame mixer and add 8 sounds to the project
+#Initialize the pygame mixer and add 8 sounds to the project^_^
 mixer.init()
 
 error_sound = mixer.Sound("local_audio/Windows Error.wav")
