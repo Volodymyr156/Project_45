@@ -76,7 +76,7 @@ EXIT
 # HOW THE PAGINATION WORKS
 
 When the user chose the first or second option from the main menu, entered what
-he/she wanted, 10 movies and 3 options will shown. The options are:
+he/she wanted, 10 movies and 3 options will be shown. The options are:
 
     1: See more films
 
