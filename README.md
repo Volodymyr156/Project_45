@@ -11,7 +11,7 @@ final_project_010825ptm_Vladimir156 MongoDB database.
 
 # THE PROGRAM ITSELF
 
-# MAIN MENU
+## MAIN MENU
 
 Here you will see the following:
 
@@ -27,19 +27,19 @@ Here you will see the following:
     
     0: Exit
 
-# Search by keyword
+### Search by keyword
 
 The first option will tell the user to type any keyword or just a character.
 Then every found movie that will match the user's input will be shown.
 
-# Search by genre and/or year range
+### Search by genre and/or year range
 
 The second option will tell the user to type any genre number(1-16) or zero to 
 skip the search by a genre. Next the user will be told to type any year range(1990-2025)
 or zero to skip the search by a year range. Then every found movie that will match
 the user's input will be shown.
 
-# Show statistics
+### Show statistics
 
 The user will see the following menu:
 
@@ -63,11 +63,11 @@ The user will see 5 the latest searches also in the descending order.
 
 The user will be returned to the main menu.
 
-# About
+### About
 
 The user will see a small message
 
-# Exit
+### Exit
 
 EXIT
 
