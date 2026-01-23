@@ -1,0 +1,10 @@
+#local_settings
+local_settings_univ.py
+
+#folder
+audio/
+
+#extensions
+*.env
+*.csv
+*.txt

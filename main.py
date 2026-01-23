@@ -5,8 +5,6 @@ from actions import main_menu_sound, error_sound, exit_from_menu_sound, close_pr
 from texts import big_text_main_menu, text_main_menu, big_ciao
 
 
-
-
 main_menu_sound.play()
 
 #MAIN MENU

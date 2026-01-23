@@ -8,6 +8,7 @@ from collections import Counter
 import mysql.connector
 import json
 
+#Initialize the pygame mixer and add 8 sounds to the project
 mixer.init()
 
 error_sound = mixer.Sound("local_audio/Windows Error.wav")
@@ -20,6 +21,7 @@ close_program_sound = mixer.Sound("local_audio/Windows Shutdown.wav")
 failed_query_sound = mixer.Sound("local_audio/Windows Critical Stop.wav")
 
 
+#Create one document with the data returned from the functions search_by_title() and search_by_genre_year()
 def send_to_mongodb(data):
     with MongoClient(MONGODB_URL_WRITE) as client:
         db = client.get_database('ich_edit')
@@ -74,18 +76,20 @@ def get_statistics():
                 return
 
             counter = Counter(record["parameters"] for record in records)
-            top = counter.most_common(10)
+            top = counter.most_common(5)
 
             print("Most popular search parameters:")
 
 
             for i, (params, _) in enumerate(top, start=1):
+
                 print("=============================================================================")
                 sample = next(r for r in records if r["parameters"] == params)
                 print(f"{i}. Search type: {sample['search_type']}")
                 print(f"Query date: {sample['query_date']}")
                 print(f"Parameters: {params}")
-                print(f"Results count: {sample['results_count']}")
+                print(f"Found films: {sample['results_count']}")
+
 
             print("Returning to the main menu...")
 
@@ -96,14 +100,25 @@ def get_statistics():
 
             pipeline = [
                 {"$sort": {"query_date": -1}},
+                {
+                    "$group": {
+                        "_id": "$parameters",
+                        "doc": {"$first": "$$ROOT"}
+                    }
+                },
                 {"$limit": 5}
             ]
 
             agg_cursor = list(collection.aggregate(pipeline))
 
-            for i, agg_cursor in enumerate(agg_cursor,start=1):
+
+            for i, item in enumerate(agg_cursor,start=1):
+                doc = item["doc"]
                 print("=============================================================================")
-                print(f"{i}. search_type: {agg_cursor["search_type"]}\nquery_date: {agg_cursor["query_date"]}\nparameters: {agg_cursor["parameters"]}\nresults_count: {agg_cursor["results_count"]}")
+                print(f"{i}. Search type: {doc["search_type"]}")
+                print(f"Query date: {doc["query_date"]}")
+                print(f"Parameters: {doc["parameters"]}")
+                print(f"Found films: {doc["results_count"]}")
 
             print("Returning to the main menu...")
 
@@ -125,13 +140,22 @@ def print_results(found_films):
     for i, row in enumerate(found_films, start=1):
         print("=============================================================================")
         if no_limits == 1:
-            print(f"{i}. Film title: {row['title']}\nDescription: {row['description']}\nRelease year: {row['release_year']}\nRating: {row['rating']}")
+            print(f"{i}. Film title: {row['title']}")
+            print(f"Description: {row['description']}")
+            print(f"Release year: {row['release_year']}")
+            print(f"Rating: {row['rating']}")
 
         else:
             if i % 10:
-                print(f"{i}. Film title: {row['title']}\nDescription: {row['description']}\nRelease year: {row['release_year']}\nRating: {row['rating']}")
+                print(f"{i}. Film title: {row['title']}")
+                print(f"Description: {row['description']}")
+                print(f"Release year: {row['release_year']}")
+                print(f"Rating: {row['rating']}")
             else:
-                print(f"{i}. Film title: {row['title']}\nDescription: {row['description']}\nRelease year: {row['release_year']}\nRating: {row['rating']}")
+                print(f"{i}. Film title: {row['title']}")
+                print(f"Description: {row['description']}")
+                print(f"Release year: {row['release_year']}")
+                print(f"Rating: {row['rating']}")
                 if i == 10:
                     print(text_pagination)
 
@@ -158,7 +182,6 @@ def print_results(found_films):
 
 
 def search_by_title():
-
     print("Exiting the main menu...")
 
     with mysql.connector.connect(**dbconfig) as connection:
