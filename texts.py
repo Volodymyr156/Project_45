@@ -50,7 +50,7 @@ text_about =  """
                                                         
 My name is Volodymyr. 
 This program is designed to help people find films they're looking for. 
-If you want to know something else simply try searching! Good luck ^_^ 
+If you want to know something else simply check my github[https://github.com/Volodymyr156/Project_45]! Good luck ^_^ 
 
 Returning to the main menu...
 """
