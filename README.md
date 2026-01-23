@@ -71,7 +71,7 @@ The user will see a small message
 
 EXIT
 
-# =====================================
+### =====================================
 
 # HOW THE PAGINATION WORKS
 
