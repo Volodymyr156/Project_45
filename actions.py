@@ -267,7 +267,7 @@ def search_by_genre_year():
                 break
             input_sound.play()
         else:
-            print("Skipping search by a year...")
+            print("Skipping the search by a year range...")
 
 
 
